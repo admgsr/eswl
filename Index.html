@@ -2,8 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f766e">
 
@@ -37,6 +36,15 @@
     src="https://script.google.com/macros/s/AKfycbw7dMJqVzzTUEv3ai00Cu8-V65WcvDnACDbjTzrXXg4HY9RRTXQrwH1Nzf1Nbjj2Lsa/exec"
     allow="camera; microphone">
   </iframe>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .catch(err => console.log('SW gagal:', err));
+      });
+    }
+  </script>
 
 </body>
 </html>

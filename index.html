@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0f766e">
-
   <title>SIM ESWL</title>
+  <meta name="theme-color" content="#0f766e">
+  
+  <!-- Manifest & Ikon untuk Android / iOS -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%230f766e'/><text x='50%25' y='54%25' font-size='160' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'>ESWL</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%230f766e'/><text x='50%25' y='54%25' font-size='160' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'>ESWL</text></svg>">
 
   <style>
     * {
@@ -19,6 +22,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background-color: #ffffff;
     }
 
     iframe {
@@ -34,14 +38,15 @@
 
   <iframe
     src="https://script.google.com/macros/s/AKfycbw7dMJqVzzTUEv3ai00Cu8-V65WcvDnACDbjTzrXXg4HY9RRTXQrwH1Nzf1Nbjj2Lsa/exec"
-    allow="camera; microphone">
+    allow="camera; microphone; geolocation">
   </iframe>
 
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./service-worker.js')
-          .catch(err => console.log('SW gagal:', err));
+          .then(reg => console.log('Service Worker aktif:', reg.scope))
+          .catch(err => console.log('Service Worker gagal:', err));
       });
     }
   </script>
